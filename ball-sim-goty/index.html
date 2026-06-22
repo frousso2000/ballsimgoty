@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ball Battle Argentina GOTY</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section id="selection" class="panel">
+      <div class="eyebrow">John von Neumann Mode · Physics Weapon Build</div>
+      <h1>Ball Battle Argentina GOTY</h1>
+      <p class="lead">Simulador automático de combate con armas argentinas, física de impulsos, masas, rebotes, torque y final cinematográfico.</p>
+
+      <div class="selectors">
+        <label>
+          Jugador 1
+          <select id="player1"></select>
+        </label>
+        <label>
+          Jugador 2
+          <select id="player2"></select>
+        </label>
+      </div>
+
+      <div id="cards" class="cards"></div>
+
+      <div class="settings">
+        <label>
+          Modo
+          <select id="modeSelect">
+            <option value="duel">Duelo táctico</option>
+            <option value="chaos">Caos GOTY</option>
+          </select>
+        </label>
+        <label>
+          Duración máxima
+          <select id="timeLimit">
+            <option value="90">90 s</option>
+            <option value="120" selected>120 s</option>
+            <option value="180">180 s</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="startBtn">INICIAR COMBATE</button>
+      <p class="hint">Tip: probá “Gaucho de las Boleadoras” vs “Bondi 60 Blindado”. Ahí se nota la física.</p>
+    </section>
+
+    <section id="gameArea" class="hidden game-shell">
+      <div class="hud">
+        <div class="hud-card" id="leftHud"></div>
+        <div class="timer" id="timer">00:00</div>
+        <div class="hud-card" id="rightHud"></div>
+      </div>
+
+      <div class="arena-wrap">
+        <canvas id="battleCanvas" width="960" height="640"></canvas>
+        <div id="overlay"></div>
+      </div>
+
+      <div id="result" class="result hidden">
+        <div class="result-card">
+          <div class="eyebrow">Final GOTY</div>
+          <h2 id="winnerText"></h2>
+          <div id="finishReason" class="finish-reason"></div>
+          <div id="statsGrid" class="stats-grid"></div>
+          <div class="result-actions">
+            <button id="restartBtn">Volver al menú</button>
+            <button id="rematchBtn">Revancha inmediata</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
